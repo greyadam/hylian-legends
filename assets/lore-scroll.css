@@ -175,3 +175,41 @@
   .lore-manuscript .lore-framed-trigger:hover { box-shadow: none; filter: drop-shadow(0 0 14px #d4af3740); }
 }
 .lore-manuscript .lore-framed-trigger:focus-visible { outline-offset: 2px; }
+
+/* King of Hyrule sprite stands between the framed scroll and the tapestry. Native 180px, never scaled. */
+.triforce-lore-section .lore-manuscript.lore-archive {
+  grid-template-columns: minmax(0, 1fr) 180px minmax(0, 1fr);
+}
+.lore-manuscript .lore-king-relic {
+  align-self: center;
+  justify-self: center;
+  width: 180px;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.lore-manuscript .lore-king-sprite {
+  display: block;
+  width: 180px;
+  height: 180px;
+  max-width: none;
+  margin: 0 auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter: drop-shadow(0 10px 16px #000c) drop-shadow(0 0 12px #d4af3726);
+  pointer-events: none;
+  user-select: none;
+}
+.lore-manuscript .lore-king-relic > figcaption {
+  margin-top: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #d4af3740;
+  color: var(--muted, #aca995);
+  font: italic 13px/1.6 Georgia, serif;
+}
+@media (max-width: 900px) {
+  .triforce-lore-section .lore-manuscript.lore-archive {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
