@@ -285,3 +285,18 @@
   .lore-content .lore-archive-title { font-size: 21px; gap: 6px; }
   .lore-archive-title > .lore-archive-flourish { flex-basis: 40px; width: 40px; }
 }
+
+/* Bottom archive divider: spans the full archive grid, centered beneath the three artifacts. */
+.lore-manuscript.lore-archive > .lore-archive-bottom-flourish {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 31px;
+  max-width: 100%;
+  margin: 6px auto 0;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
