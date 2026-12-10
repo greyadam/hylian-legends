@@ -255,20 +255,9 @@
 }
 .lore-archive-flourish--left { object-position: right center; }
 .lore-archive-flourish--right { object-position: left center; }
-.lore-archive-header > .lore-archive-top-flourish {
-  display: block;
-  width: auto;
-  height: auto;
-  max-height: 31px;
-  max-width: 100%;
-  margin: 14px auto 0;
-  object-fit: contain;
-  pointer-events: none;
-  user-select: none;
-}
 /* The ornament header now carries the archive divider line. */
 .lore-content .lore-archive-header ~ .lore-manuscript.lore-archive {
-  margin-top: 14px;
+  margin-top: 24px;
   padding-top: 0;
   border-top: 0;
 }
@@ -286,17 +275,48 @@
   .lore-archive-title > .lore-archive-flourish { flex-basis: 40px; width: 40px; }
 }
 
-/* Bottom archive divider: spans the full archive grid, centered beneath the three artifacts. */
-.lore-manuscript.lore-archive > .lore-archive-bottom-flourish {
-  grid-column: 1 / -1;
-  justify-self: center;
+
+/* Spiritual Stones heading: short mirrored flourishes, heavy curls facing the title, tails outward. */
+#hylian-spiritual-stones > h3.stones-flourish-heading {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 16px);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.stones-flourish-heading__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+#hylian-spiritual-stones > h3 > img.stones-flourish {
   display: block;
+  flex: 0 1 152px;
+  min-width: 0;
   width: auto;
-  height: auto;
+  height: 31px;
   max-height: 31px;
   max-width: 100%;
-  margin: 6px auto 0;
+  margin: 0;
   object-fit: contain;
+  /* Opt out of the Spiritual Stone GIF mask and screen blend. */
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+  mask-image: none;
   pointer-events: none;
   user-select: none;
+}
+@media (max-width: 600px) {
+  #hylian-spiritual-stones > h3.stones-flourish-heading { font-size: 22px; gap: 8px; }
+  /* Clip to the curl nearest the title instead of squashing the whole ornament. */
+  #hylian-spiritual-stones > h3 > img.stones-flourish { flex: 0 0 56px; width: 56px; height: 28px; object-fit: cover; }
+  #hylian-spiritual-stones > h3 > img.stones-flourish--left { object-position: right center; }
+  #hylian-spiritual-stones > h3 > img.stones-flourish--right { object-position: left center; }
+}
+@media (max-width: 400px) {
+  #hylian-spiritual-stones > h3.stones-flourish-heading { font-size: 19px; gap: 6px; }
+  #hylian-spiritual-stones > h3 > img.stones-flourish { flex-basis: 40px; width: 40px; }
 }
