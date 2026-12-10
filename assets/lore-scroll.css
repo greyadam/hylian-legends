@@ -213,3 +213,75 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Royal-archive ornaments: decorative scrollwork framing the archive heading and showcase. */
+.lore-content .lore-archive-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  margin: 34px auto 0;
+  padding-top: 26px;
+  border-top: 1px solid var(--line, #8b71342e);
+  overflow: hidden;
+}
+.lore-content .lore-archive-title {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vw, 18px);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+.lore-archive-title__text {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.lore-archive-title > .lore-archive-flourish {
+  display: block;
+  flex: 0 1 251px;
+  min-width: 0;
+  width: auto;
+  height: 28px;
+  max-width: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+.lore-archive-flourish--left { object-position: right center; }
+.lore-archive-flourish--right { object-position: left center; }
+.lore-archive-header > .lore-archive-top-flourish {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 31px;
+  max-width: 100%;
+  margin: 14px auto 0;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+/* The ornament header now carries the archive divider line. */
+.lore-content .lore-archive-header ~ .lore-manuscript.lore-archive {
+  margin-top: 14px;
+  padding-top: 0;
+  border-top: 0;
+}
+@media (min-width: 901px) {
+  .lore-archive-title__text { white-space: nowrap; }
+  .lore-archive-title > .lore-archive-flourish { flex-basis: 220px; }
+}
+/* Narrow screens: keep the inner curl at readable height instead of squashing the whole flourish. */
+@media (max-width: 600px) {
+  .lore-content .lore-archive-title { font-size: 24px; gap: 8px; }
+  .lore-archive-title > .lore-archive-flourish { flex: 0 0 56px; width: 56px; height: 24px; object-fit: cover; }
+}
+@media (max-width: 400px) {
+  .lore-content .lore-archive-title { font-size: 21px; gap: 6px; }
+  .lore-archive-title > .lore-archive-flourish { flex-basis: 40px; width: 40px; }
+}
