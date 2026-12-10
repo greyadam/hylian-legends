@@ -116,12 +116,15 @@
 </style>
 <style id="guild-oath-styles">
 #guild-oath{padding:56px 0}
-#guild-oath .guild-oath{box-sizing:border-box;width:100%;max-width:760px;min-width:0;margin:0 auto;padding:36px 28px;overflow-x:clip;text-align:center;background:linear-gradient(120deg,#17201b88,#131a17);border:1px solid var(--line,#8b71342e)}
-#guild-oath .micro{margin:0 0 18px}
-#guild-oath .guild-oath-text{margin:0;padding:0;color:var(--cream,#f1e5c5);font:italic clamp(16px,2.2vw,21px)/1.8 Georgia,"Times New Roman",serif;overflow-wrap:break-word}
-#guild-oath .guild-oath-text p{margin:0 0 .6em;color:inherit}
+#guild-oath .guild-oath{box-sizing:border-box;container-type:inline-size;width:100%;max-width:900px;min-width:0;margin:0 auto;padding:0;overflow-x:clip;text-align:center}
+#guild-oath .guild-oath-frame{--bt:calc(213 / 864 * 100cqw);--br:calc(143 / 864 * 100cqw);--bb:calc(179 / 864 * 100cqw);--bl:calc(143 / 864 * 100cqw);box-sizing:border-box;width:100%;max-width:100%;height:auto;margin:0 auto;border:solid transparent;border-width:var(--bt) var(--br) var(--bb) var(--bl);border-image:url("assets/guild_oath_frame.png") 213 143 179 143 / var(--bt) var(--br) var(--bb) var(--bl) stretch;background:rgba(10,13,11,.86);background-clip:padding-box;box-shadow:inset 0 0 0 1px rgba(233,179,77,.22);padding:clamp(14px,3.2cqw,40px) clamp(12px,3.6cqw,44px);overflow-x:clip}
+#guild-oath .guild-oath-title{margin:0;padding:0;color:#e9b34d;font:400 clamp(17px,2.2cqw + 9px,30px)/1.35 HylianTrialsNav,Cinzel,Georgia,"Times New Roman",serif;letter-spacing:.16em;text-transform:uppercase;text-wrap:balance;overflow-wrap:break-word;text-shadow:0 0 14px rgba(233,179,77,.35),0 1px 2px rgba(0,0,0,.8)}
+#guild-oath .guild-oath-divider{position:relative;width:min(220px,60%);height:1px;margin:14px auto 24px;background:linear-gradient(90deg,transparent,#b8912f 18%,#e9b34d 50%,#b8912f 82%,transparent)}
+#guild-oath .guild-oath-divider::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;background:#e9b34d;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 0 0 3px rgba(10,13,11,.95)}
+#guild-oath .guild-oath-text{margin:0;padding:0;color:#f3ead2;font:italic clamp(14px,1.6cqw + 8px,21px)/1.95 Georgia,"Times New Roman",serif;overflow-wrap:break-word;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#guild-oath .guild-oath-text p{margin:0 0 .55em;color:inherit}
 #guild-oath .guild-oath-text p:last-child{margin-bottom:0}
-@media(max-width:600px){#guild-oath{padding:40px 0}#guild-oath .guild-oath{padding:28px 18px}}
+@media(max-width:600px){#guild-oath{padding:40px 0}}
 </style>
 </head><body class="guild-home">
 <header><div class="wrap nav"><a class="brand" href="#home"><img class="brand-logo" src="assets/logo.png" alt="" width="48" height="48"><span>HYLIAN LEGENDS<small>GUILD · HQ</small></span></a><nav aria-label="Main navigation"><a id="about-link" href="about.html">About</a><a id="guildhall-link" href="guildhall.html">Guildhall</a><a id="lore-link" href="lore.html">Lore</a><a href="#codex">Codex</a><a href="#ranks">Ranks</a><a href="#quests">Quests</a><a href="#guides">Guides</a><a class="trials-nav-link" href="trials.html">TRIALS</a><a id="apply-to-guild" href="https://www.tibia.com/community/?subtopic=guilds&amp;page=view&amp;GuildName=Hylian+Legends&amp;character=Linkmupi&amp;action=characters">Apply to guild</a><a href="https://discord.gg/B7ax89XtBp"
@@ -202,14 +205,14 @@
 <section id="ranks"><div class="wrap"><div class="ranks-filigree"><img src="assets/FILIGREE.png" alt="" aria-hidden="true" width="1800" height="66" decoding="async" draggable="false"></div>
 <div class="section-head"><div><div class="micro">02 — The Order</div><h2>SIX RANKS, <em>one ascent</em></h2></div><p>From Kokiri sapling to Hero of Time. Promotions are reviewed by the Council at the end of every moon.</p></div><div class="rank-layout"><figure class="ocarina"><img src="assets/ocarina.jpg" alt="Blue ocarina resting on moss"><figcaption>Every hero begins with a song.</figcaption></figure><div id="rank-list"></div></div><div class="ranks-marlin"><img src="assets/link_and_marlin.gif" alt="Link and Marlin" width="400" height="200" loading="lazy" decoding="async" draggable="false"></div></div></section>
 <section id="quests"><div class="wrap royal-banner-layout"><img class="royal-vertical-banner" src="assets/vertical-banner.png" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="royal-banner-content"><div class="section-head"><div><div class="micro">03 — Quest Board</div><h2>GATHER <em>the party</em></h2></div><p>Raids, races, lore nights and jam sessions. Pick a day, answer the call — the Council sees who shows up.</p></div><div class="filters" id="quest-filters"></div><div class="two"><div class="panel" style="align-self:start"><div class="calendar-head"><h3 id="month-label"></h3><div><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></div><div class="calendar-grid weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="calendar-grid days" id="days"></div></div><div class="panel"><div class="micro green">Upcoming quests</div><div id="events"></div></div></div></div><img class="royal-vertical-banner" src="assets/vertical-banner.png" alt="" aria-hidden="true" loading="lazy" decoding="async"></div></section>
-<section id="guild-oath" aria-labelledby="guild-oath-title"><div class="wrap"><div class="guild-oath"><div class="micro" id="guild-oath-title">The Guild Oath</div><blockquote class="guild-oath-text"><p>I vow this day to serve Hylian Legends.</p>
+<section id="guild-oath" aria-labelledby="guild-oath-title"><div class="wrap"><div class="guild-oath"><div class="guild-oath-frame"><h2 class="guild-oath-title" id="guild-oath-title">The Guild Oath</h2><div class="guild-oath-divider" aria-hidden="true"></div><blockquote class="guild-oath-text"><p>I vow this day to serve Hylian Legends.</p>
 <p>In Din's name I pledge my sword in her defense.</p>
 <p>In Farore's name I would give my life for her safety.</p>
 <p>In Nayru's name I seek the wisdom to know good from evil.</p>
 <p>In the name of the Golden Goddesses and the sacred Triforce,</p>
 <p>I swear to protect the Guild from all foes within and without.</p>
 <p>This vow may no man break, may no forces tear asunder.</p>
-<p>For Hylian Legends, my Guild, and in the name of Din, Farore and Nayru.</p></blockquote></div></div></section>
+<p>For Hylian Legends, my Guild, and in the name of Din, Farore and Nayru.</p></blockquote></div></div></div></section>
 <section id="guild-memories" class="guild-memories-section" aria-labelledby="guild-memories-heading" aria-roledescription="carousel">
 <h2 id="guild-memories-heading">Guild Memories</h2>
 <div class="carousel-main-display"><div id="carousel-viewport" class="carousel-viewport"><div class="carousel-image-stage"><img id="main-carousel-img" src="assets/master-sword-login.jpg" alt="Master Sword Sanctuary" decoding="async"></div><div class="carousel-caption-box"><h3 id="main-carousel-title">Master Sword Sanctuary</h3><p id="main-carousel-desc">The resting place of the sacred blade.</p></div></div></div>
